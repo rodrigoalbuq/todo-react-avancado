@@ -1,0 +1,990 @@
+.app-container {
+    max-width: 500px;
+    margin: 60px auto;
+    padding: 40px;
+    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: 20px;
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.1),
+        0 0 0 1px rgba(255, 255, 255, 0.8);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+.app-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    border-radius: 20px 20px 0 0;
+}
+
+.app-container h1 {
+    color: #2d3748;
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 35px;
+    font-weight: 700;
+    position: relative;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.app-container h1::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    border-radius: 2px;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.app-container ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Estilos para o formulário de adicionar tarefa */
+.app-container form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+    width: 90%;
+    max-width: 400px;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.input-tarefa {
+    flex: 1;
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #ffffff;
+    color: #4a5568;
+    transition: all 0.3s ease;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.input-tarefa:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+    transform: translateY(-2px);
+}
+
+.input-tarefa::placeholder {
+    color: #a0aec0;
+    font-weight: 400;
+}
+
+.input-tarefa::placeholder {
+    color: #a0aec0;
+    font-weight: 400;
+}
+
+.button-adicionar {
+    margin-left: 10px;
+    padding: 16px 24px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    flex-shrink: 0;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.button-adicionar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.6s;
+}
+
+.button-adicionar:hover::before {
+    left: 100%;
+}
+
+.button-adicionar:hover {
+    background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.button-adicionar:active {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+/* Reset para o body */
+body {
+    margin: 0;
+    padding: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(120, 219, 226, 0.2) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.concluida {
+    text-decoration: line-through;
+    color: #a0aec0;
+}
+
+.button {
+    margin-left: 0;
+    margin-right: 0;
+    padding: 8px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #ffffff;
+    color: black;
+    transition: all 0.2s ease;
+    font-size: 10px;
+    font-weight: 500;
+    flex-shrink: 0;
+}
+
+.tarefa-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+}
+
+/* Checkbox customizado */
+.checkbox-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.task-checkbox {
+    opacity: 0;
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.checkbox-label {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #cbd5e0;
+    border-radius: 6px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.checkbox-label::after {
+    content: '✓';
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.2s ease;
+}
+
+.task-checkbox:checked + .checkbox-label {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-color: #667eea;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.task-checkbox:checked + .checkbox-label::after {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.task-text {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #4a5568;
+    transition: all 0.3s ease;
+    line-height: 1.4;
+}
+
+/* Estilos aprimorados para tarefas concluídas */
+.concluida {
+    text-decoration: line-through;
+    color: #a0aec0;
+    opacity: 0.6;
+}
+
+/* Estilos aprimorados para botão de remoção */
+.button-remove {
+    margin-left: 0;
+    margin-right: 0;
+    padding: 10px 16px;
+    border: 2px solid #fed7d7;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #ffffff;
+    color: #e53e3e;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    font-weight: 600;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 8px rgba(229, 62, 62, 0.1);
+}
+
+.button-remove:hover {
+    background: #e53e3e;
+    color: white;
+    border-color: #e53e3e;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(229, 62, 62, 0.3);
+}
+
+.button-remove:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(229, 62, 62, 0.2);
+}
+
+.button-icon {
+    font-size: 1rem;
+}
+
+.button-text {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .app-container {
+        margin: 20px auto;
+        padding: 25px;
+        width: 95%;
+        max-width: none;
+    }
+    
+    .app-container h1 {
+        font-size: 1.6rem;
+    }
+    
+    .app-container form {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .button-adicionar {
+        margin-left: 0;
+        width: 100%;
+    }
+    
+    .container {
+        width: 100%;
+        padding: 16px 20px;
+        gap: 12px;
+    }
+    
+    .button-remove {
+        padding: 8px 12px;
+    }
+    
+    .button-text {
+        display: none;
+    }
+    
+    .user-header {
+        width: 100%;
+        padding: 16px 20px;
+    }
+    
+    .welcome-message {
+        font-size: 1rem;
+    }
+    
+    /* Notificação responsiva */
+    .task-notification {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+        right: 10px;
+    }
+    
+    .notification-content {
+        padding: 14px 20px;
+        font-size: 0.9rem;
+        justify-content: center;
+    }
+    
+    .completion-celebration {
+        top: -5px;
+        right: -5px;
+    }
+    
+    .celebration-icon {
+        font-size: 1rem;
+    }
+    
+    /* Filtros responsivos */
+    .task-filters {
+        width: 100%;
+        padding: 12px;
+        gap: 8px;
+    }
+    
+    .filter-button {
+        min-width: 60px;
+        padding: 10px 12px;
+        gap: 2px;
+    }
+    
+    .filter-icon {
+        font-size: 1rem;
+    }
+    
+    .filter-text {
+        font-size: 0.75rem;
+    }
+    
+    .filter-count {
+        font-size: 0.7rem;
+        padding: 1px 6px;
+    }
+}
+
+/* Estilos para os filtros de tarefa */
+.task-filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+    width: 90%;
+    max-width: 400px;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.filter-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #4a5568;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 500;
+    min-width: 80px;
+    position: relative;
+    overflow: hidden;
+}
+
+.filter-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.6s;
+}
+
+.filter-button:hover::before {
+    left: 100%;
+}
+
+.filter-button:hover {
+    border-color: #667eea;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.2);
+}
+
+.filter-button.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-color: #667eea;
+    color: white;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.filter-button.active:hover {
+    background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+}
+
+.filter-icon {
+    font-size: 1.2rem;
+    margin-bottom: 2px;
+}
+
+.filter-text {
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.filter-count {
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: rgba(0, 0, 0, 0.1);
+    color: inherit;
+    padding: 2px 8px;
+    border-radius: 10px;
+    min-width: 16px;
+    text-align: center;
+    line-height: 1.2;
+}
+
+.filter-button.active .filter-count {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Animação quando os filtros mudam */
+.app-container ul {
+    animation: filterChange 0.3s ease-out;
+}
+
+@keyframes filterChange {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Estados de foco para acessibilidade */
+.task-checkbox:focus + .checkbox-label {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+.button-remove:focus,
+.button-adicionar:focus,
+.input-tarefa:focus,
+.button-logout:focus {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+/* Animações suaves */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container {
+    animation: fadeInUp 0.3s ease-out;
+}
+
+/* Efeito de loading para quando não há tarefas */
+.no-tasks {
+    text-align: center;
+    color: #a0aec0;
+    font-style: italic;
+    padding: 40px 20px;
+    font-size: 1.1rem;
+}
+
+/* Estilos para tarefa concluída */
+.task-completed {
+    background: linear-gradient(145deg, #f0fff4 0%, #c6f6d5 100%) !important;
+    border-color: #68d391 !important;
+    transform: scale(0.98);
+}
+
+.task-completed::before {
+    background: linear-gradient(135deg, #48bb78 0%, #38a169 100%) !important;
+    opacity: 1 !important;
+}
+
+/* Animação de celebração */
+.completion-celebration {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    display: flex;
+    gap: 5px;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.celebration-icon {
+    font-size: 1.2rem;
+    animation: celebrate 2s ease-out;
+    opacity: 0;
+}
+
+.celebration-icon:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.celebration-icon:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes celebrate {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(0deg) translateY(0);
+    }
+    20% {
+        opacity: 1;
+        transform: scale(1.2) rotate(180deg) translateY(-20px);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.8) rotate(360deg) translateY(-40px);
+    }
+}
+
+/* Notificação de tarefa concluída */
+.task-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    animation: slideInRight 0.5s ease-out, fadeOut 0.5s ease-in 2.5s forwards;
+}
+
+.notification-content {
+    background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+    color: white;
+    padding: 16px 24px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(72, 187, 120, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.notification-icon {
+    font-size: 1.2rem;
+    animation: bounce 1s infinite;
+}
+
+.notification-icon:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.notification-text {
+    font-size: 0.95rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-8px);
+    }
+    60% {
+        transform: translateY(-4px);
+    }
+}
+
+/* Efeito de pulso no checkbox quando concluído */
+.task-checkbox:checked + .checkbox-label {
+    animation: checkboxPulse 0.6s ease-out;
+}
+
+@keyframes checkboxPulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+    }
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 4px 20px rgba(102, 126, 234, 0.6);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+    }
+}
+
+.button:hover {
+    background: #e53e3e;
+    color: white;
+    border-color: #e53e3e;
+}
+
+.container {
+    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    max-width: 400px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    color: #4a5568;
+    gap: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.container:hover {
+    border-color: #cbd5e0;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.container:hover::before {
+    opacity: 1;
+}
+
+.input-tarefa {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.2s ease;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    box-sizing: border-box;
+}
+
+.input-tarefa:focus {
+    border-color: #4299e1;
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.3);
+}
+
+.button-adicionar {
+    margin-left: 10px;
+    padding: 12px 20px;
+    border: 1px solid #4299e1;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #4299e1;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.button-adicionar:hover {
+    background: #3182ce;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.button-adicionar:active {
+    transform: translateY(0);
+}
+
+/* Estilos específicos para o formulário de login */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 90%;
+    max-width: 400px;
+    align-items: center;
+    padding: 30px 25px;
+    background: #f8fafc;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.login-form input[type="text"] {
+    width: 100%;
+    padding: 15px 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #ffffff;
+    color: #4a5568;
+    transition: all 0.2s ease;
+    outline: none;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.login-form input[type="text"]:focus {
+    border-color: #4299e1;
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.3);
+}
+
+.login-form input[type="text"]::placeholder {
+    color: #a0aec0;
+    text-align: center;
+}
+
+.login-form .button-adicionar {
+    margin: 0;
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+    border: none;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.login-form .button-adicionar:hover {
+    background: linear-gradient(135deg, #3182ce 0%, #2c5aa0 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(66, 153, 225, 0.4);
+}
+
+.login-form .button-adicionar:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(66, 153, 225, 0.3);
+}
+
+/* Estilos para o cabeçalho do usuário */
+.user-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    max-width: 400px;
+    margin-bottom: 30px;
+    padding: 20px 25px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+    color: white;
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.user-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    backdrop-filter: blur(10px);
+    z-index: 1;
+}
+
+.user-header > * {
+    position: relative;
+    z-index: 2;
+}
+
+.user-header:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 35px rgba(102, 126, 234, 0.5);
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.welcome-message {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.welcome-message::before {
+    content: '👋';
+    font-size: 1.3rem;
+    animation: wave 2s infinite;
+}
+
+.tasks-count {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.8);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    padding: 4px 8px;
+    border-radius: 12px;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    width: fit-content;
+}
+
+@keyframes wave {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(20deg); }
+    75% { transform: rotate(-10deg); }
+}
+
+.button-logout {
+    padding: 10px 18px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-radius: 25px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(15px);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+.button-logout::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    transform: translate(-50%, -50%);
+}
+
+.button-logout:hover::before {
+    width: 100px;
+    height: 100px;
+}
+
+.button-logout:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.7);
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.button-logout:active {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
